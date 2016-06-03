@@ -1,15 +1,40 @@
-### Problem:
+### Problem: launchClient fails with error about wrong ELF class:
 
-launchClient fails with error:
-
-`Unable to launch java.lang.reflect.InvocationTargetException 
+```
+Unable to launch java.lang.reflect.InvocationTargetException 
 ..
 ..
 at GradleStart.main(Unknown Source) [start/:?]
-Caused by: java.lang.UnsatisfiedLinkError: liblwjgl.so: wrong ELF class: ELFCLASS32 (Possible cause: architecture word width mismatch)`
+Caused by: java.lang.UnsatisfiedLinkError: liblwjgl.so: wrong ELF class: ELFCLASS32 (Possible cause: architecture word width mismatch)
+```
 
 ### Solution:
 
 If you are trying to run Minecraft on a machine with no desktop environment installed then you will get this error. For example if you are SSH-ing into a cluster machine. The best approach is to run Minecraft on a different machine, one with a desktop environment installed. Make a note of its IP address and use the version of AgentHost::startMission that takes a ClientPool. See Python_Examples/MultiMaze.py for an example of that.
 
 ***
+
+### Problem: launchClient cannot find symbol setW(float) in Vector4f:
+
+```
+.../Minecraft/build/tmp/recompileMc/sources/net/minecraftforge/client/model/obj/OBJModel.java:597:
+error: cannot find symbol
+[ant:javac]                     material.getColor().setW(alpha);
+[ant:javac]                                        ^
+[ant:javac]   symbol:   method setW(float)
+[ant:javac]   location: class Vector4f
+[ant:javac] Note: Some input files use or override a deprecated API.
+[ant:javac] Note: Recompile with -Xlint:deprecation for details.
+[ant:javac] Note: Some input files use unchecked or unsafe operations.
+[ant:javac] Note: Recompile with -Xlint:unchecked for details.
+[ant:javac] 1 error
+[ant:javac] 1 warning
+:recompileMc FAILED
+
+FAILURE: Build failed with an exception.
+```
+
+### Solution:
+
+Try the installer mentioned here: http://www.minecraftforge.net/forum/index.php/topic,35273.msg185825.html
+
