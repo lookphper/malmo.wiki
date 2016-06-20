@@ -1,3 +1,25 @@
+### Problem: DLL load failed: %1 is not a valid Win32 application:
+
+```
+C:\Malmo-0.11.2-Windows-64bit\Python_Examples>python run_mission.py
+Traceback (most recent call last):
+  File "run_mission.py", line 5, in <module>
+    import MalmoPython
+ImportError: DLL load failed: %1 is not a valid Win32 application.
+```
+
+#### Solution:
+
+Make sure you are using the 64-bit version of Python. To test, type `python` and look at the welcome message. For 64-bit Python on Windows I get:
+
+```
+Python 2.7.11 (v2.7.11:6d1b6a68f775, Dec  5 2015, 20:40:30) [MSC v.1500 64 bit (AMD64)] on win32
+Type "help", "copyright", "credits" or "license" for more information.
+>>>
+```
+
+***
+
 ### Problem: launchClient fails with error about wrong ELF class:
 
 ```
