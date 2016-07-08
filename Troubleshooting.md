@@ -18,6 +18,16 @@ Type "help", "copyright", "credits" or "license" for more information.
 >>>
 ```
 
+This error message can also be caused by the issue below.
+
+***
+
+### Problem: 'The program can't start because xerces-c_3_1_vc120.dll is missing from your computer.'
+
+#### Solution:
+
+Check that you have `C:\Program Files (x86)\CodeSynthesis XSD 4.0\bin64` on your PATH. The CodeSynthesis .msi installer should have added it but does have an option to not add it.
+
 ***
 
 ### Problem: launchClient fails with error about wrong ELF class:
